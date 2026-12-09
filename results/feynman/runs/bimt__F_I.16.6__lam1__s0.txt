@@ -1,0 +1,6 @@
+F_I.16.6 bimt 0 {'rel. RMSE': 0.0033, 'val RMSE': 0.0033, 'per-output inputs': [[0, 1]], 'active edges': 4, 'active inputs': [0, 1], 'active nodes per layer': [2, 1, 1, 1], 'sec': 594}
+Traceback (most recent call last):
+  File "/opt/sandbox/ai/tvkan_i7/tvs_baselines.py", line 75, in <module>
+    json.dump(out, open(os.environ.get("JSON_OUT", f"tvs_base_{method}_{SQUASH}.json"), "w"), ensure_ascii=False, indent=1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/json/bimt__F_I.16.6__lam1__s0.json'

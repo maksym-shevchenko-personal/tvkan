@@ -1,0 +1,101 @@
+description:   0%|                                                          | 0/200 [00:00<?, ?it/s]| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   0%|      | 0/200 [00:02<?, ?it/s]| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   0%| | 1/200 [00:02<08:51,  2.67s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   1%| | 2/200 [00:04<06:16,  1.90s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   2%| | 3/200 [00:05<05:11,  1.58s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   2%| | 4/200 [00:06<04:46,  1.46s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   2%| | 5/200 [00:07<04:35,  1.41s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   3%| | 6/200 [00:09<04:53,  1.51s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   4%| | 7/200 [00:11<04:54,  1.53s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   4%| | 8/200 [00:12<04:57,  1.55s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   4%| | 9/200 [00:14<04:47,  1.51s/| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   5%| | 10/200 [00:15<04:46,  1.51s
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+
+Intel oneMKL ERROR: Parameter 6 was incorrect on entry to SGELSY.
+| train_loss: 2.78e-01 | test_loss: 2.94e-01 | reg: 4.25e+01 | :   5%| | 10/200 [00:15<04:57,  1.56s
+lstsq failed
+Traceback (most recent call last):
+  File "/home/maksym_shevchenko/tvkan_gcp/tvs_run2.py", line 253, in <module>
+    t = time.time(); rmse, st = fn(task, widths, seed)
+                                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/maksym_shevchenko/tvkan_gcp/tvs_run2.py", line 214, in pyk
+    m.fit(ds, opt="LBFGS", steps=200, lamb=0.002 * LAMF, lamb_entropy=2.0, log=10 ** 9)
+  File "/home/maksym_shevchenko/tvkan_gcp/.venv/lib/python3.12/site-packages/kan/MultKAN.py", line 1549, in fit
+    self.update_grid(dataset['train_input'][train_id])
+  File "/home/maksym_shevchenko/tvkan_gcp/.venv/lib/python3.12/site-packages/kan/MultKAN.py", line 714, in update_grid
+    self.update_grid_from_samples(x)
+  File "/home/maksym_shevchenko/tvkan_gcp/.venv/lib/python3.12/site-packages/kan/MultKAN.py", line 708, in update_grid_from_samples
+    self.act_fun[l].update_grid_from_samples(self.acts[l])
+  File "/home/maksym_shevchenko/tvkan_gcp/.venv/lib/python3.12/site-packages/kan/KANLayer.py", line 217, in update_grid_from_samples
+    self.coef.data = curve2coef(x_pos, y_eval, self.grid, self.k)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/maksym_shevchenko/tvkan_gcp/.venv/lib/python3.12/site-packages/kan/spline.py", line 131, in curve2coef
+    return coef
+           ^^^^
+UnboundLocalError: cannot access local variable 'coef' where it is not associated with a value

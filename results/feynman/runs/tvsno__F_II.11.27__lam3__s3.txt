@@ -1,0 +1,6 @@
+F_II.11.27 TVS-KAN 3 {'rel. RMSE': 0.0009, 'val RMSE': 0.0009, 'per-output inputs': [[0, 1]], 'active edges': 7, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 1, 1], 'sec': 239}
+Traceback (most recent call last):
+  File "/home/claude/tvkan_2x2/tvs_run2.py", line 257, in <module>
+    json.dump(out, open(os.environ.get("JSON_OUT") or f"tvs_nms_{SAL}{PTHR}m{MERGE}a{ABLATE}b{BAKE}_y{os.environ.get('YSTD',0)}_{SQUASH}_tp{TWOPHASE}_u{RUPD}_d{DELAY}_w{WIDE}_n{NOISE}_" + "_".join(methods + tasks) + ".json", "w"), ensure_ascii=False, indent=1)
+                   ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results_cloud/json/tvsno__F_II.11.27__lam3__s3.json'

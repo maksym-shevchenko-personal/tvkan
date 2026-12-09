@@ -1,0 +1,9 @@
+    layer 1: node 5 deleted, err 0.0050 -> 0.0056
+    layer 2: node 2 merged into 0, err 0.0056 -> 0.0146
+  ablated nodes: 2
+F_I.26.2 TVS-KAN 5 {'rel. RMSE': 0.0134, 'val RMSE': 0.0127, 'per-output inputs': [[0, 1]], 'active edges': 7, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 1, 1], 'sec': 1722}
+Traceback (most recent call last):
+  File "/opt/sandbox/ai/tvkan_i7/tvs_run2.py", line 180, in <module>
+    json.dump(out, open(os.environ.get("JSON_OUT") or f"tvs_nms_{SAL}{PTHR}m{MERGE}a{ABLATE}b{BAKE}_y{os.environ.get('YSTD',0)}_{SQUASH}_tp{TWOPHASE}_u{RUPD}_d{DELAY}_w{WIDE}_n{NOISE}_" + "_".join(methods + tasks) + ".json", "w"), ensure_ascii=False, indent=1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/json/tvs__F_I.26.2__lam1__s5.json'

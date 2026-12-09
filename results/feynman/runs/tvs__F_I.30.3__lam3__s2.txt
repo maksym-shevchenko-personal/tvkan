@@ -1,0 +1,13 @@
+    layer 1: node 12 deleted, err 0.0199 -> 0.0278
+    layer 1: node 15 deleted, err 0.0278 -> 0.0231
+    layer 1: node 6 deleted, err 0.0231 -> 0.0515
+    layer 2: node 0 deleted, err 0.0515 -> 0.0489
+    layer 2: node 1 deleted, err 0.0489 -> 0.0488
+    layer 2: node 3 deleted, err 0.0488 -> 0.0684
+  ablated nodes: 6
+F_I.30.3 TVS-KAN 2 {'rel. RMSE': 0.056, 'val RMSE': 0.0551, 'per-output inputs': [[0, 1]], 'active edges': 9, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 2, 1], 'sec': 2611}
+Traceback (most recent call last):
+  File "/opt/sandbox/ai/tvkan_i7/tvs_run2.py", line 180, in <module>
+    json.dump(out, open(os.environ.get("JSON_OUT") or f"tvs_nms_{SAL}{PTHR}m{MERGE}a{ABLATE}b{BAKE}_y{os.environ.get('YSTD',0)}_{SQUASH}_tp{TWOPHASE}_u{RUPD}_d{DELAY}_w{WIDE}_n{NOISE}_" + "_".join(methods + tasks) + ".json", "w"), ensure_ascii=False, indent=1)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'results/json/tvs__F_I.30.3__lam3__s2.json'

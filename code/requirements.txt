@@ -1,0 +1,10 @@
+# torch (CPU build) is installed separately, see README_RUN.md; developed with torch 2.15, Python 3.13
+pykan==0.2.8
+numpy
+scipy
+sympy
+matplotlib
+pandas
+scikit-learn
+tqdm
+pyyaml
