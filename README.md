@@ -1,32 +1,32 @@
 # TV-KAN v3: tensor voting for structure discovery in Kolmogorov–Arnold networks
 
 Code, frozen configuration and every per-run result behind the paper
-"TV-KAN: Tensor Voting for Structure Discovery in Kolmogorov–Arnold Networks" (release versions in `paper/`).
+"TV-KAN: Tensor Voting for Structure Discovery in Kolmogorov–Arnold Networks" (current text in `paper/`).
 
 The method file `code/tvs_kan.py` is the frozen v3 (sha256 `ab7d5d76ddead906…`, full sums in `code/SHA256SUMS`,
 configuration in `code/CONFIG.md`). It is byte-identical in every run reported here; only the evaluation harness changed.
 
-Tag `v3` holds the code and the earlier mixed-machine runs (`results/feynman/`), whose harness wrote its per-run JSON to a
-wrong path and saved no models. The harness was fixed and every run repeated on one machine type (Google Cloud
-t2d-standard-8, AMD EPYC 7B13): `results/feynman_rerun/` and `real_data/results_rerun/`. All numbers in the paper
-come from that rerun.
+Tag `v3` marks the version used for the paper. Tag `v3-mixed` holds the earlier mixed-machine runs (`results/feynman/`),
+whose harness wrote its per-run JSON to a wrong path and saved no models. The harness was fixed and every run repeated
+on one machine type (Google Cloud t2d-standard-8, AMD EPYC 7B13): `results/feynman_rerun/` and `real_data/results_rerun/`.
+All numbers in the paper come from that rerun.
 
 ## Layout
 
 | Path | What |
 |---|---|
-| `paper/` | release versions V1–V3 of the paper (Markdown export, typeset PDF, Figure 1 and its data) and the build tools |
+| `paper/` | the current text of the paper (Markdown export, typeset PDF, Figure 1 and its data) and the build tools |
 | `code/` | frozen method (`tvs_kan.py`), training harness (`tvs_run.py`, `tvs_run2.py`), baselines pykan and BIMT-KAN (`tvs_baselines.py`), the 19 held-out Feynman formulas (`feyn_tasks.py`), the resumable job runner (`run_shard.py`), grid extension (`ext_refine.py`, `ext_shard.py`), the 8–10-input tasks and their structure metrics (`new_tasks.py`, `struct_metrics.py`), the voting-knob screening (`screen.py`), the table scripts (`analyze.py`, `analyze_tables.py`) |
 | `results/feynman_rerun/runs/` | the 2850 Feynman runs of the rerun: one `.txt` per run (result line `F_… <label> <seed> {dict}`), and in `json/`, `models/`, `edges/` the per-run JSON, trained model and edge dump; machine and package versions beside it |
 | `results/feynman_grid_ext/` | every saved model refined by grid extension (5 → 10 → 20 → 50 intervals): per-run errors (`refine_at_selected_lambda.csv`) and Table 3 (`table3_validation_grid.csv`) |
 | `results/feynman_tables/` | Tables 1, 2 and 5 at grid 5 and after grid extension, as printed and as JSON, written by `code/analyze_tables.py` |
 | `results/x_tasks_base_selected_lambda.csv` | the 8–10-input structure tests (Appendix E): every method at its selected sparsity weight, with the structure metrics |
 | `results/exploratory_voting_screen/` | exploratory 3-seed screening of the voting schedule on the 8–10-input tasks (not v3) |
-| `results/feynman/` | the earlier mixed-machine runs of tag `v3` (superseded) |
+| `results/feynman/` | the earlier mixed-machine runs of tag `v3-mixed` (superseded) |
 | `real_data/code/` | real-data tests (pulsars, exoplanet transits, nuclear binding energies) with their input data |
 | `real_data/results_rerun/` | the real-data rerun on one machine type (Table C1, z-scored inputs): logs, CV choices, final runs and models |
 | `real_data/exploratory_minmax/` | exploratory rerun with inputs scaled to [−1, 1] (Table C1, second column of each method) |
-| `real_data/results/` | real-data results of tag `v3` (superseded) |
+| `real_data/results/` | real-data results of tag `v3-mixed` (superseded) |
 | `real_data/mercury/` | Mercury's anomalous perihelion motion from Newcomb's transit timings (N-body fit, no KAN) |
 | `real_data/pulsars_pre_freeze/` | the earlier, pre-freeze pulsar analysis (kept for the record) |
 | `runners/` | the scripts used on the i7 server and on Google Cloud (`runners/gcp/`) |
@@ -51,7 +51,7 @@ python <repo>/code/analyze_tables.py <repo>/results/feynman_rerun/runs ext --wit
 `ext_shard.py` / `ext_refine.py` (see their docstrings and `runners/gcp/run_ext.sh`).
 Real data: copy `code/*.py` next to `real_data/code/` (or set `PYTHONPATH=code`) and see the docstrings of
 `psr_v3.py`, `cv_sel.py`, `final.py`, `tvsno.py` (pulsars) and `gen_v3.py` (transits, nuclei).
-Paper PDF: `bash paper/tools/build_pdf.sh paper/V3`.
+Paper PDF: `bash paper/tools/build_pdf.sh`.
 
 ## Protocol (Feynman held-out set)
 
