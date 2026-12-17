@@ -1,0 +1,2 @@
+  ablated nodes: 0
+F_II.11.27 TVS-KAN 8 {'rel. RMSE': 0.0062, 'val RMSE': 0.0062, 'per-output inputs': [[0, 1]], 'active edges': 4, 'active inputs': [0, 1], 'active nodes per layer': [2, 1, 1, 1], 'sec': 294}

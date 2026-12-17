@@ -1,0 +1,26 @@
+{
+ "F_I.30.3": [
+  {
+   "rel. RMSE": 0.0418,
+   "val RMSE": 0.0385,
+   "per-output inputs": [
+    [
+     0,
+     1
+    ]
+   ],
+   "active edges": 37,
+   "active inputs": [
+    0,
+    1
+   ],
+   "active nodes per layer": [
+    2,
+    8,
+    4,
+    1
+   ],
+   "sec": 335
+  }
+ ]
+}

@@ -13,7 +13,8 @@ HERE = os.path.dirname(os.path.abspath(__file__)); os.chdir(HERE)
 exec(open("psr_v3.py").read().split('if __name__ == "__main__":')[0])
 import pandas as pd
 
-GRIDS = [3, 5]; LAMS = [1, 10, 100]                        # multipliers on 1e-3 (TV-KAN) and 0.002 (pykan)
+GRIDS = [3, 5]; LAMS = [1, 10, 100]
+MODEL_DIR = None                        # multipliers on 1e-3 (TV-KAN) and 0.002 (pykan)
 WIDTH_H = [10, 5]
 
 
@@ -61,6 +62,10 @@ def run(meth, g, lf, seed, X, y, w, split, names, cphys, keep_pred=False):
     rms = {k: float(np.sqrt(np.mean(r[split == i] ** 2))) for k, i in (("train", 0), ("val", 1), ("test", 2))}
     med = {k: float(np.median(np.abs(r[split == i]))) for k, i in (("val", 1), ("test", 2))}
     m = f.__closure__[0].cell_contents; edges = {}
+    if MODEL_DIR:                                      # the trained network (reads the model only)
+        os.makedirs(MODEL_DIR, exist_ok=True); fn = f"{MODEL_DIR}/{meth}_g{g}_l{lf}_s{seed}.pt"
+        if meth in ("tvs", "tvsno"): torch.save({"model": m, "state_dict": m.state_dict(), "widths": widths, "scaler": (sc.mx, sc.sx, sc.my, sc.sy)}, fn)
+        else: torch.save({"state_dict": m.state_dict(), "width": [w if isinstance(w, int) else list(w) for w in m.width], "grid": g, "k": 3, "scaler": (sc.mx, sc.sx, sc.my, sc.sy)}, fn)
     for l in range(len(widths) - 1):
         for (j, i), (xg, phi) in PS.edge_curves("tvs" if meth == "tvsno" else meth, m, sc, X[tr], l).items():
             if np.std(phi) < 1e-6 * max(1, np.abs(phi).max()): continue
@@ -75,7 +80,7 @@ def run(meth, g, lf, seed, X, y, w, split, names, cphys, keep_pred=False):
 
 if __name__ == "__main__":  # MAIN
     X, y, w, split, names, cphys, ids = load(DATA)
-    od = f"out_{DATA}/{PHASE}"; os.makedirs(od, exist_ok=True)
+    od = f"out_{DATA}/{PHASE}"; os.makedirs(od, exist_ok=True); MODEL_DIR = f"out_{DATA}/models_{PHASE}"
     if PHASE == "sel":
         jobs = [(m, g, l, s) for s in range(5) for m in ("tvs", "tvsno", "pyk") for g in GRIDS for l in LAMS]
     else:

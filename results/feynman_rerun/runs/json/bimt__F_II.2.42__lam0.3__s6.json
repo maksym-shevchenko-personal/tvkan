@@ -1,0 +1,26 @@
+{
+ "F_II.2.42": [
+  {
+   "rel. RMSE": 0.0037,
+   "val RMSE": 0.0039,
+   "per-output inputs": [
+    [
+     0,
+     1
+    ]
+   ],
+   "active edges": 15,
+   "active inputs": [
+    0,
+    1
+   ],
+   "active nodes per layer": [
+    2,
+    3,
+    3,
+    1
+   ],
+   "sec": 291
+  }
+ ]
+}

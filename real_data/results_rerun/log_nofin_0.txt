@@ -1,0 +1,3 @@
+chosen lambda x 300
+final 0 ['log Pb', 'e', 'log f_mass']
+final 8 ['log Pb', 'e', 'log f_mass', 'log P_spin']

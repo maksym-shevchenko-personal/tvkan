@@ -32,8 +32,12 @@ def jobs(methods=None, nseeds=None):
 
 
 def done(path):
+    """A run is finished when its result line AND its JSON, model and edge files exist (all written by the run)."""
     try:
-        return any(line.startswith("F_") and "{" in line for line in open(path, encoding="utf-8"))
+        ok = any(line.startswith("F_") and "{" in line for line in open(path, encoding="utf-8"))
+        if not ok or "Traceback" in open(path, encoding="utf-8").read(): return False
+        b = os.path.basename(path)[:-4]; d = os.path.dirname(path)
+        return all(os.path.exists(os.path.join(d, sub, b + ext)) for sub, ext in (("json", ".json"), ("models", ".pt"), ("edges", ".npz")))
     except FileNotFoundError:
         return False
 
@@ -44,7 +48,9 @@ def run(job, out):
     if done(path):
         return job, "skip", 0
     env = dict(os.environ, PYTHONPATH=HERE, PYTHONUTF8="1", PYTHONIOENCODING="utf-8", THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1", WIDE="20",
-               SEEDLIST=str(s), LAMF=l, JSON_OUT=os.path.join(out, "json", f"{m}__{t}__lam{l}__s{s}.json"))
+               SEEDLIST=str(s), LAMF=l, JSON_OUT=os.path.abspath(os.path.join(out, "json", f"{m}__{t}__lam{l}__s{s}.json")),
+               MODEL_OUT=os.path.abspath(os.path.join(out, "models", f"{m}__{t}__lam{l}__s{s}.pt")),
+               EDGES_OUT=os.path.abspath(os.path.join(out, "edges", f"{m}__{t}__lam{l}__s{s}.npz")))
     if m == "tvs":
         env.update(TVS_ENV); cmd = [sys.executable, os.path.join(HERE, "tvs_run2.py"), "tvs", t]
     elif m == "tvsno":                                   # TV-KAN without the Occam step
@@ -80,7 +86,8 @@ def main():
             print(f"shard {k:2d}: {len(sh)} jobs, ~{sum(SEC[j[0]] for j in sh) / 3600:.1f} CPU-hours")
         print(f"total {len(J)} jobs, ~{sum(SEC[j[0]] for j in J) / 3600:.0f} CPU-hours")
         return
-    os.makedirs(os.path.join(a.out, "json"), exist_ok=True)
+    for d in ("json", "models", "edges"):
+        os.makedirs(os.path.join(a.out, d), exist_ok=True)
     ks = range(a.of) if a.shards == "all" else map(int, a.shards.split(","))
     mine = [j for k in ks for j in J[k::a.of]]
     mine.sort(key=lambda j: j[3])            # seeds 0,1,2,... first: at any moment the finished set is balanced over methods,

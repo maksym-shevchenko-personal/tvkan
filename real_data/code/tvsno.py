@@ -27,6 +27,8 @@ else:
                 gP = np.linspace(X[:, 0].min(), X[:, 0].max(), 50); pP = S.partial(f, sc, X, 0, gP)
                 ge = np.linspace(0, X[:, 1].max(), 50); pe = S.partial(f, sc, X, 1, ge); u = -np.log10(1 - ge ** 2)
                 with torch.no_grad(): rr = sc.inv(f(sc.x(X))) - y
+                os.makedirs("models", exist_ok=True); mm = f.__closure__[0].cell_contents
+                torch.save({"model": mm, "state_dict": mm.state_dict()} if True else None, f"models/tvsno_s{s}.pt")
                 r.update({"structure": st, "d logw/d logPb": float(np.polyfit(gP, pP, 1)[0]), "e-curve coef vs -log(1-e^2)": float(np.polyfit(u, pe, 1)[0]),
                           "median |res| dex": float(np.median(np.abs(rr))), "rejected (>0.5 dex)": list(D.psr.values[np.abs(rr) > 0.5])})
             recs.append(r)

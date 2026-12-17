@@ -1,0 +1,20 @@
+{
+ "F_I.6.2 / pykan": [
+  {
+   "rel. RMSE": 2.9383,
+   "val RMSE": 2.8862,
+   "per-output inputs": [
+    []
+   ],
+   "active edges": 0,
+   "active inputs": [],
+   "active nodes per layer": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "sec": 299
+  }
+ ]
+}

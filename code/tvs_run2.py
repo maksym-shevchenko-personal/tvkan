@@ -10,7 +10,32 @@ TWOPHASE = int(os.environ.get("TWOPHASE", 0)); SAL = os.environ.get("SAL", "laye
 
 def noisy(y, seed=11):
     g = torch.Generator().manual_seed(seed)
+    if y.dim() == 2 and y.shape[1] > 1:          # several outputs: noise scaled by each output's own std
+        return y + NOISE * y.std(0, keepdim=True) * torch.randn(y.shape, generator=g)
     return y + NOISE * y.std() * torch.randn(y.shape, generator=g)
+
+
+def dseeds(task, seed):
+    """Data seeds (train, test, validation, noise). Synthetic X_* tasks draw their own data per model seed, so the
+    spread over seeds includes the data; every other task keeps the fixed data of the frozen protocol."""
+    if task.startswith("X_"):
+        b = 1000 + 10 * seed
+        return b + 1, b + 2, b + 3, 11 + 1000 + seed
+    return 1, 2, 3, 11
+
+
+def relerr(m, x, y):
+    """Relative test/validation error. One output: RMSE / std (as in the frozen protocol). Several outputs: the mean
+    over outputs of MSE_k / var(y_k), square-rooted, so a large-scale output does not dominate."""
+    with torch.no_grad():
+        if y.shape[1] > 1:
+            return float((((m(x) - y) ** 2).mean(0) / y.var(0)).mean().sqrt())
+        return float(((m(x) - y) ** 2).mean().sqrt() / y.std())
+
+
+def relerr_each(m, x, y):
+    with torch.no_grad():
+        return [round(float(v), 4) for v in (((m(x) - y) ** 2).mean(0).sqrt() / y.std(0))]
 from tvs_run import TASKS, data, anneal, structure
 
 torch.set_num_threads(int(__import__("os").environ.get("THREADS", 2)))
@@ -94,11 +119,13 @@ def ablate2(m, xtr, ytr, steps=30, fac=1.5, tol=0.003, ncand=1):
 
 def tvs(task, widths, seed, lam=1e-3):
     lam = lam * LAMF
-    xtr, ytr = data(task, 2000, 1); xte, yte = data(task, 2000, 2); ytr = noisy(ytr)
+    s_tr, s_te, s_va, s_no = dseeds(task, seed)
+    xtr, ytr = data(task, 2000, s_tr); xte, yte = data(task, 2000, s_te); ytr = noisy(ytr, s_no)
     if int(os.environ.get("YSTD", 0)):   # each output standardised (train statistics)
         _mu, _sd = ytr.mean(0, keepdim=True), ytr.std(0, keepdim=True); ytr = (ytr - _mu) / _sd; yte = (yte - _mu) / _sd
     torch.manual_seed(seed); m = TVSKAN(widths, seed=seed, init=os.environ.get("INIT", "permuted"), squash=SQUASH, sal_mode=SAL,
                                         voting=bool(int(os.environ.get("VOTING", 1))))   # VOTING=0: ablation, no tensor voting
+    if os.environ.get("TV_NMSR"): m.nms_r = float(os.environ["TV_NMSR"])   # NMS radius (exploratory knob; v3 = 1.0)
     if SQUASH == "range": m.update_ranges(xtr)
     def closure(st):
         anneal(m, max(0, st - DELAY) / (200 - DELAY))
@@ -133,11 +160,12 @@ def tvs(task, widths, seed, lam=1e-3):
     if os.environ.get("FINALSAVE"):
         os.makedirs("edges", exist_ok=True); dump_edges("tvs", m, xtr, f"edges/tvs_{task}_{seed}.npz")
     with torch.no_grad():
-        xva, yva = data(task, 2000, 3)              # validation set (for choosing lambda), disjoint from test
-        val = float(((m(xva) - yva) ** 2).mean().sqrt() / yva.std())
-    with torch.no_grad():
-        rmse = float(((m(xte) - yte) ** 2).mean().sqrt() / yte.std())
-    return rmse, {"val RMSE": round(val, 4), **structure([getattr(m, f"mask{l}") for l in range(len(widths) - 1)], thr=0.5)}
+        xva, yva = data(task, 2000, s_va)           # validation set (for choosing lambda), disjoint from test
+        val = relerr(m, xva, yva)
+    rmse = relerr(m, xte, yte)
+    each = {"rel. RMSE per output": relerr_each(m, xte, yte)} if yte.shape[1] > 1 else {}
+    save_final("tvs", m, xtr, task, seed, widths)
+    return rmse, {"val RMSE": round(val, 4), **each, **structure([getattr(m, f"mask{l}") for l in range(len(widths) - 1)], thr=0.5)}
 
 
 def ablate_pyk(m, ds, steps=60, fac=1.5, tol=0.03, ncand=1):
@@ -179,6 +207,22 @@ def ablate_pyk(m, ds, steps=60, fac=1.5, tol=0.03, ncand=1):
 
 
 @torch.no_grad()
+def save_final(kind, m, x, task, seed, widths):
+    """After evaluation (reads the model only): the trained network (MODEL_OUT) and its edge curves on the training
+    inputs (EDGES_OUT). TV-KAN: the whole module (load with the frozen tvs_kan.py) and its state_dict; pykan: state_dict
+    with the pruned width and grid (rebuild KAN(width, grid=5, k=3) and load)."""
+    meta = {"task": task, "seed": seed, "widths": widths, "lamf": os.environ.get("LAMF"), "kind": kind,
+            "env": {k: os.environ.get(k) for k in ("SAL", "TENS", "NMS", "PTHR", "BAKE", "ABLATE", "ASTEPS", "ATOL", "TWOPHASE", "PYK_OCCAM")}}
+    if os.environ.get("MODEL_OUT"):
+        if kind == "tvs":
+            torch.save({"model": m, "state_dict": m.state_dict(), **meta}, os.environ["MODEL_OUT"])
+        else:
+            torch.save({"state_dict": m.state_dict(), "width": [w if isinstance(w, int) else list(w) for w in m.width], "grid": 5, "k": 3, **meta}, os.environ["MODEL_OUT"])
+    if os.environ.get("EDGES_OUT"):
+        with torch.no_grad():
+            dump_edges(kind, m, x[:256], os.environ["EDGES_OUT"])   # 256 training points keep the files small
+
+
 def dump_edges(kind, m, x, path):
     """For the symbolic check: per layer, the node values feeding it (U: B x n_in), each edge's contribution to the
     next node value (Y: B x n_out x n_in; node affine of pykan folded in) and the active-edge mask (n_out x n_in)."""
@@ -206,7 +250,8 @@ def dump_edges(kind, m, x, path):
 
 def pyk(task, widths, seed):
     from kan import KAN
-    xtr, ytr = data(task, 2000, 1); xte, yte = data(task, 2000, 2); ytr = noisy(ytr)
+    s_tr, s_te, s_va, s_no = dseeds(task, seed)
+    xtr, ytr = data(task, 2000, s_tr); xte, yte = data(task, 2000, s_te); ytr = noisy(ytr, s_no)
     if int(os.environ.get("YSTD", 0)):   # each output standardised (train statistics)
         _mu, _sd = ytr.mean(0, keepdim=True), ytr.std(0, keepdim=True); ytr = (ytr - _mu) / _sd; yte = (yte - _mu) / _sd
     ds = {"train_input": xtr, "train_label": ytr, "test_input": xte, "test_label": yte}
@@ -230,11 +275,12 @@ def pyk(task, widths, seed):
     if os.environ.get("FINALSAVE"):
         os.makedirs("edges", exist_ok=True); dump_edges("pyk", m, xtr, f"edges/pyk_{task}_{seed}.npz")
     with torch.no_grad():
-        xva, yva = data(task, 2000, 3)              # validation set (for choosing lambda), disjoint from test
-        val = float(((m(xva) - yva) ** 2).mean().sqrt() / yva.std())
-    with torch.no_grad():
-        rmse = float(((m(xte) - yte) ** 2).mean().sqrt() / yte.std())
-    return rmse, {"val RMSE": round(val, 4), **structure(sal, thr=0.01)}
+        xva, yva = data(task, 2000, s_va)           # validation set (for choosing lambda), disjoint from test
+        val = relerr(m, xva, yva)
+    rmse = relerr(m, xte, yte)
+    each = {"rel. RMSE per output": relerr_each(m, xte, yte)} if yte.shape[1] > 1 else {}
+    save_final("pyk", m, xtr, task, seed, widths)
+    return rmse, {"val RMSE": round(val, 4), **each, **structure(sal, thr=0.01)}
 
 
 if __name__ == "__main__":
@@ -244,7 +290,7 @@ if __name__ == "__main__":
     out = {}
     for task in tasks:
         n_out = data(task, 4, 0)[1].shape[1]
-        widths = [TASKS[task][0], WIDE, max(3, WIDE // 2), n_out] if task in ("two_sums", "bimt_comp") or task.startswith("F_") else [TASKS[task][0], WIDE, n_out]
+        widths = [TASKS[task][0], WIDE, max(3, WIDE // 2), n_out] if task in ("two_sums", "bimt_comp") or task.startswith(("F_", "X_")) else [TASKS[task][0], WIDE, n_out]
         for key, name, fn in [("tvs", "TVS-KAN", tvs), ("pyk", "pykan", pyk)]:
             if key not in methods:
                 continue

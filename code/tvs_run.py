@@ -27,6 +27,8 @@ TASKS = {
 
 from feyn_tasks import tasks as _feyn
 TASKS.update(_feyn())
+from new_tasks import tasks as _new        # synthetic structure tasks X_* (added after the freeze; harness only)
+TASKS.update(_new())
 
 
 def data(task, n, seed):
@@ -42,10 +44,15 @@ def data(task, n, seed):
     return x, (y[:, None] if y.dim() == 1 else y)
 
 
+import os as _os
+# voting schedule knobs (exploratory screening after v3; the defaults are v3's schedule, unchanged)
+_SIG_END = float(_os.environ.get("TV_SIGMA_END", 1.0)); _MMAX = float(_os.environ.get("TV_MMAX", 3.0)); _QMAX = float(_os.environ.get("TV_QMAX", 4.0))
+
+
 def anneal(m, frac):
-    m.sigma = 3.0 * (1.0 / 3.0) ** frac            # 3.0 -> 1.0 (layers are 1 apart)
-    m.m = 3.0 * min(1.0, frac / 0.6)               # stick sharpness 0 -> 3
-    m.q = 4.0 * min(1.0, max(0.0, (frac - 0.2) / 0.6))   # non-maximum suppression switched on after 20%
+    m.sigma = 3.0 * (_SIG_END / 3.0) ** frac       # 3.0 -> 1.0 (layers are 1 apart)
+    m.m = _MMAX * min(1.0, frac / 0.6)             # stick sharpness 0 -> 3
+    m.q = _QMAX * min(1.0, max(0.0, (frac - 0.2) / 0.6))   # non-maximum suppression switched on after 20%
 
 
 def train_tvs(task, widths, seed, steps=4000, lam=1e-3):

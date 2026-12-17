@@ -1,0 +1,1 @@
+F_II.38.3 bimt 9 {'rel. RMSE': 0.0057, 'val RMSE': 0.0055, 'per-output inputs': [[0, 1]], 'active edges': 12, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 3, 1], 'sec': 327}

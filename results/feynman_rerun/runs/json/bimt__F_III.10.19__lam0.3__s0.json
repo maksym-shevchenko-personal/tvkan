@@ -1,0 +1,26 @@
+{
+ "F_III.10.19": [
+  {
+   "rel. RMSE": 0.004,
+   "val RMSE": 0.004,
+   "per-output inputs": [
+    [
+     0,
+     1
+    ]
+   ],
+   "active edges": 13,
+   "active inputs": [
+    0,
+    1
+   ],
+   "active nodes per layer": [
+    2,
+    3,
+    2,
+    1
+   ],
+   "sec": 290
+  }
+ ]
+}

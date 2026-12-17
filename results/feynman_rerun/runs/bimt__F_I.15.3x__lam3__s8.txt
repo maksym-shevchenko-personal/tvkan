@@ -1,0 +1,1 @@
+F_I.15.3x bimt 8 {'rel. RMSE': 0.0064, 'val RMSE': 0.0058, 'per-output inputs': [[0, 1]], 'active edges': 19, 'active inputs': [0, 1], 'active nodes per layer': [2, 3, 5, 1], 'sec': 337}

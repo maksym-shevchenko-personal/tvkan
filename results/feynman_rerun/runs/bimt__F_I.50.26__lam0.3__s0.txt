@@ -1,0 +1,1 @@
+F_I.50.26 bimt 0 {'rel. RMSE': 0.0031, 'val RMSE': 0.0032, 'per-output inputs': [[0, 1]], 'active edges': 22, 'active inputs': [0, 1], 'active nodes per layer': [2, 4, 3, 1], 'sec': 320}

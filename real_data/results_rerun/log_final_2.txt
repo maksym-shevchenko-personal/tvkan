@@ -1,0 +1,7 @@
+/home/maksym_shevchenko/rerun/real/final.py:9: RuntimeWarning: All-NaN slice encountered
+  r = json.load(open(f)); k = r["method"]; v = float(np.nanmedian(r["cv"]))
+<string>:33: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+tvs 1 ["log Pb", "e"]
+tvs 5 ["log Pb", "e", "log f_mass", "log P_spin"]
+tvs 9 ["log Pb", "log f_mass"]

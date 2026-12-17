@@ -1,0 +1,1 @@
+F_III.10.19 TVS-KAN 6 {'rel. RMSE': 0.0012, 'val RMSE': 0.0011, 'per-output inputs': [[0, 1]], 'active edges': 5, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 1, 1], 'sec': 320}

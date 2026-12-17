@@ -1,0 +1,1 @@
+F_III.10.19 bimt 6 {'rel. RMSE': 0.0147, 'val RMSE': 0.0142, 'per-output inputs': [[0, 1]], 'active edges': 12, 'active inputs': [0, 1], 'active nodes per layer': [2, 1, 5, 1], 'sec': 267}

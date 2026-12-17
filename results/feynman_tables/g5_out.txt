@@ -1,0 +1,24 @@
+
+=== main: 10 seeds ===
+TV-KAN                 formulas 18/19  runs 171/190  fewest(of tvs/pyk/bimt) 18  <=Liu 17  med edges 6  med abs RMSE 1.2e-03  exact 69/80  agree 14/19  common graph 158/190  edge range med/max 1/7  solved/seed (16, 18)  edges/seed (5.2, 5.6)  crashed 0  sec/run 483
+pykan                  formulas 19/19  runs 152/190  fewest(of tvs/pyk/bimt) 9  <=Liu 12  med edges 7.5  med abs RMSE 8.6e-04  exact 19/80  agree 5/19  common graph 76/190  edge range med/max 7/15  solved/seed (13, 17)  edges/seed (7.4, 10.3)  crashed 0  sec/run 307
+BIMT-KAN               formulas 19/19  runs 183/190  fewest(of tvs/pyk/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 1.1e-03  exact 5/80  agree 17/19  common graph 28/190  edge range med/max 16/31  solved/seed (17, 19)  edges/seed (15.8, 19.5)  crashed 0  sec/run 324
+
+=== 2x2: 10 seeds ===
+TV-KAN                 formulas 18/19  runs 171/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 12  <=Liu 17  med edges 6  med abs RMSE 1.2e-03  exact 69/80  agree 14/19  common graph 158/190  edge range med/max 1/7  solved/seed (16, 18)  edges/seed (5.2, 5.6)  crashed 0  sec/run 483
+TV-KAN without Occam   formulas 18/19  runs 175/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 10  <=Liu 16  med edges 7  med abs RMSE 9.8e-04  exact 36/80  agree 16/19  common graph 97/190  edge range med/max 4/8  solved/seed (15, 18)  edges/seed (5.7, 7.1)  crashed 0  sec/run 292
+pykan                  formulas 19/19  runs 152/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 6  <=Liu 12  med edges 7.5  med abs RMSE 8.6e-04  exact 19/80  agree 5/19  common graph 76/190  edge range med/max 7/15  solved/seed (13, 17)  edges/seed (7.4, 10.3)  crashed 0  sec/run 307
+pykan + Occam          formulas 18/19  runs 148/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 18  <=Liu 18  med edges 4  med abs RMSE 1.4e-03  exact 70/80  agree 8/19  common graph 134/190  edge range med/max 3/9  solved/seed (13, 16)  edges/seed (4.7, 5.2)  crashed 0  sec/run 405
+BIMT-KAN               formulas 19/19  runs 183/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 1.1e-03  exact 5/80  agree 17/19  common graph 28/190  edge range med/max 16/31  solved/seed (17, 19)  edges/seed (15.8, 19.5)  crashed 0  sec/run 324
+
+McNemar, 2x2 at 5 seeds (a only : b only, p):
+  TV-KAN vs TV-KAN without Occam: (1, 5, 0.21875)
+  TV-KAN vs pykan + Occam: (28, 5, 6.618769839406013e-05)
+  TV-KAN without Occam vs pykan: (28, 5, 6.618769839406013e-05)
+  pykan + Occam vs pykan: (10, 14, 0.5412561893463135)
+  TV-KAN vs pykan: (27, 8, 0.001878225477412343)
+  TV-KAN without Occam vs pykan + Occam: (29, 2, 4.628673195838928e-07)
+McNemar, main at 10 seeds:
+  TV-KAN vs pykan: (27, 8, 0.001878225477412343)
+  TV-KAN vs BIMT-KAN: (1, 13, 0.0018310546875)
+MISS 0 []
