@@ -4,7 +4,8 @@ Code, frozen configuration and every per-run result behind the paper
 "TV-KAN: Tensor Voting for Structure Discovery in Kolmogorov–Arnold Networks" (current text in `paper/`).
 
 The method file `code/tvs_kan.py` is the frozen v3 (sha256 `ab7d5d76ddead906…`, full sums in `code/SHA256SUMS`,
-configuration in `code/CONFIG.md`). It is byte-identical in every run reported here; only the evaluation harness changed.
+configuration in `code/CONFIG.md`). It is byte-identical in every run reported here; only the evaluation harness changed:
+`code/HARNESS.md` lists each change with the checksums of every harness state (`cd code && sha256sum -c SHA256SUMS`).
 
 Tag `v3` marks the version used for the paper. Tag `v3-mixed` holds the earlier mixed-machine runs (`results/feynman/`),
 whose harness wrote its per-run JSON to a wrong path and saved no models. The harness was fixed and every run repeated
