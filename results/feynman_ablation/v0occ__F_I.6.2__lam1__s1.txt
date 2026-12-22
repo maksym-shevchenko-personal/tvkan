@@ -1,0 +1,8 @@
+    layer 1: node 2 deleted, err 0.0018 -> 0.0023
+    layer 1: node 12 deleted, err 0.0023 -> 0.0026
+    layer 1: node 7 deleted, err 0.0026 -> 0.0031
+    layer 1: node 0 deleted, err 0.0031 -> 0.0027
+    layer 2: node 5 deleted, err 0.0027 -> 0.0029
+    layer 2: node 0 merged into 9, err 0.0029 -> 0.0056
+  ablated nodes: 6
+F_I.6.2 TVS-KAN 1 {'rel. RMSE': 0.0059, 'val RMSE': 0.0066, 'per-output inputs': [[0, 1]], 'active edges': 7, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 1, 1], 'sec': 820}

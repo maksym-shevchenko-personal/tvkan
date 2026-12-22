@@ -1,0 +1,1 @@
+F_II.35.18 TVS-KAN 7 {'rel. RMSE': 0.0035, 'val RMSE': 0.0035, 'per-output inputs': [[0, 1]], 'active edges': 20, 'active inputs': [0, 1], 'active nodes per layer': [2, 8, 1, 1], 'sec': 138}

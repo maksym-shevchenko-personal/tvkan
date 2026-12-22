@@ -1,0 +1,1 @@
+F_I.40.1 TVS-KAN 4 {'rel. RMSE': 0.0008, 'val RMSE': 0.0008, 'per-output inputs': [[0, 1]], 'active edges': 19, 'active inputs': [0, 1], 'active nodes per layer': [2, 6, 2, 1], 'sec': 215}

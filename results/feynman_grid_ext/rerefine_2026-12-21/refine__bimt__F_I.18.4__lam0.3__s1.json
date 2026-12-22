@@ -1,0 +1,34 @@
+{
+ "task": "F_I.18.4",
+ "seed": 1,
+ "kind": "bimt",
+ "lamf": "0.3",
+ "model": "bimt__F_I.18.4__lam0.3__s1.pt",
+ "levels": {
+  "5": {
+   "rel. RMSE": 0.007351,
+   "val RMSE": 0.00708,
+   "sec": 0
+  },
+  "10": {
+   "rel. RMSE": 0.002718,
+   "val RMSE": 0.00262,
+   "sec": 138
+  },
+  "20": {
+   "rel. RMSE": 0.001343,
+   "val RMSE": 0.000659,
+   "sec": 338
+  },
+  "50": {
+   "rel. RMSE": 0.032915,
+   "val RMSE": 0.000606,
+   "sec": 865
+  }
+ },
+ "bimt to_range": {
+  "before": 0.007061,
+  "after": 0.00708,
+  "kept": true
+ }
+}

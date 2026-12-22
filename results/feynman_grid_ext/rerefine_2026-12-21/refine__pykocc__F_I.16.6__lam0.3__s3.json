@@ -1,0 +1,29 @@
+{
+ "task": "F_I.16.6",
+ "seed": 3,
+ "kind": "pykocc",
+ "lamf": "0.3",
+ "model": "pykocc__F_I.16.6__lam0.3__s3.pt",
+ "levels": {
+  "5": {
+   "rel. RMSE": 0.001038,
+   "val RMSE": 0.001041,
+   "sec": 2
+  },
+  "10": {
+   "rel. RMSE": 0.000174,
+   "val RMSE": 0.000179,
+   "sec": 11
+  },
+  "20": {
+   "rel. RMSE": 2.2e-05,
+   "val RMSE": 2.2e-05,
+   "sec": 40
+  },
+  "50": {
+   "rel. RMSE": 1.6e-05,
+   "val RMSE": 1.3e-05,
+   "sec": 111
+  }
+ }
+}

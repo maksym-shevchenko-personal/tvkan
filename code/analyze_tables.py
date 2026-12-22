@@ -1,7 +1,7 @@
 """Feynman held-out benchmark: Tables 1, 2 and 5 of the paper from the per-run result files.
-python analyze_tables.py RUNS_DIR g5|ext [--with-I.40.1]  ->  prints the tables and writes summary_<mode>.json
+python analyze_tables.py RUNS_DIR g5|ext [--with-I.40.1] [--with-I.18.4]  ->  prints the tables and writes summary_<mode>.json
   g5: grid 5 as trained; ext: after grid extension (results/feynman_grid_ext/refine_at_selected_lambda.csv)
-  --with-I.40.1: sensitivity check of Section 6 (I.40.1 added to the reference set of separable formulas)
+  --with-I.40.1, --with-I.18.4: sensitivity checks of Section 6 (formula added to the reference set of separable formulas)
 Groups: main (tvs, pyk, bimt; seeds 0-9) and 2x2 (tvs, tvsno, pyk, pykocc, + bimt; seeds 0-4).
 Lambda per (method, formula) = lowest median VALIDATION RMSE over the group's seeds (ties -> smaller multiplier)."""
 import ast, glob, json, math, os, re, statistics as st, sys
@@ -24,6 +24,8 @@ SD = {("F_" + n): float(data("F_" + n, 2000, 2)[1].std()) for n in FEYN}
 SEP = ["I.15.3x", "I.16.6", "I.27.6", "I.30.5", "II.11.27", "II.35.18", "II.38.3", "III.10.19"]
 if "--with-I.40.1" in sys.argv:          # sensitivity check of Section 6: I.40.1 = exp(log a - b) added to the reference set
     SEP.append("I.40.1")
+if "--with-I.18.4" in sys.argv:          # same check for I.18.4 = 1 - (a/(1+a))(1-b), whose second factor reaches 0 at b = 1
+    SEP.append("I.18.4")
 LABEL = {"tvs": "TV-KAN", "tvsno": "TV-KAN without Occam", "pyk": "pykan", "pykocc": "pykan + Occam", "bimt": "BIMT-KAN"}
 
 
@@ -112,6 +114,15 @@ def mcnemar(per, a, b):
     return x, y, p
 
 
+def signtest(per, a, b):
+    """Formula-level sign test: formulas where a solves more seeds than b, fewer, equal; exact two-sided binomial p."""
+    x = sum(per[a][n]["solved"] > per[b][n]["solved"] for n in FEYN)
+    y = sum(per[a][n]["solved"] < per[b][n]["solved"] for n in FEYN)
+    k, N = min(x, y), x + y
+    p = min(1.0, 2 * sum(math.comb(N, i) for i in range(k + 1)) / 2 ** N) if N else 1.0
+    return x, y, len(FEYN) - x - y, round(p, 4)
+
+
 def show(G, title, ref):
     print(f"\n=== {title}: {G['seeds']} seeds ===")
     for mk, T in G["methods"].items():
@@ -126,10 +137,13 @@ MODE = sys.argv[2] if len(sys.argv) > 2 else "g5"
 if __name__ == "__main__":
     A = group(["tvs", "pyk", "bimt"], 10, ["tvs", "pyk", "bimt"]); show(A, "main", ["tvs", "pyk", "bimt"])
     B = group(["tvs", "tvsno", "pyk", "pykocc", "bimt"], 10, ["tvs", "tvsno", "pyk", "pykocc", "bimt"]); show(B, "2x2", ["tvs", "tvsno", "pyk", "pykocc", "bimt"])
-    print("\nMcNemar, 2x2 at 5 seeds (a only : b only, p):")
+    print("\nMcNemar, 2x2 at 10 seeds (a only : b only, p):")
     for a, b in [("tvs", "tvsno"), ("tvs", "pykocc"), ("tvsno", "pyk"), ("pykocc", "pyk"), ("tvs", "pyk"), ("tvsno", "pykocc")]:
         print(f"  {LABEL[a]} vs {LABEL[b]}: {mcnemar(B['per'], a, b)}")
     print("McNemar, main at 10 seeds:")
     for a, b in [("tvs", "pyk"), ("tvs", "bimt")]:
         print(f"  {LABEL[a]} vs {LABEL[b]}: {mcnemar(A['per'], a, b)}")
+    print("Sign test over formulas, solved seeds per formula (a more : b more : ties, exact two-sided p):")
+    for a, b in [("tvs", "pyk"), ("tvsno", "pyk"), ("tvs", "pykocc"), ("tvs", "bimt"), ("tvs", "tvsno")]:
+        print(f"  {LABEL[a]} vs {LABEL[b]}: {signtest(B['per'], a, b)}")
     print("MISS", len(MISS), sorted(set((m[0],m[1]) for m in MISS))); json.dump({"main": A, "2x2": B}, open("summary_%s.json" % MODE, "w"), default=lambda o: list(o) if isinstance(o, tuple) else str(o), indent=1)

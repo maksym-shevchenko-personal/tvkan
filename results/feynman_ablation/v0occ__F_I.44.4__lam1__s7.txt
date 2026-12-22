@@ -1,0 +1,4 @@
+    layer 1: node 2 deleted, err 0.0010 -> 0.0011
+    layer 1: node 5 deleted, err 0.0011 -> 0.0019
+  ablated nodes: 2
+F_I.44.4 TVS-KAN 7 {'rel. RMSE': 0.0018, 'val RMSE': 0.0018, 'per-output inputs': [[0, 1]], 'active edges': 8, 'active inputs': [0, 1], 'active nodes per layer': [2, 2, 2, 1], 'sec': 707}

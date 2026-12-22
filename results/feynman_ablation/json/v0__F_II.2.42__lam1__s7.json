@@ -1,0 +1,26 @@
+{
+ "F_II.2.42 / TVS-KAN": [
+  {
+   "rel. RMSE": 0.0008,
+   "val RMSE": 0.0009,
+   "per-output inputs": [
+    [
+     0,
+     1
+    ]
+   ],
+   "active edges": 23,
+   "active inputs": [
+    0,
+    1
+   ],
+   "active nodes per layer": [
+    2,
+    5,
+    4,
+    1
+   ],
+   "sec": 269
+  }
+ ]
+}

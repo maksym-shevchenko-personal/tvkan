@@ -56,3 +56,20 @@ New files after the rerun: `analyze_tables.py`, `ext_refine.py`, `ext_shard.py`,
 The `SHA256SUMS` of tag `v3-mixed` predates the freeze: it lists `summary_all.py`, a development script that was never
 committed, and sums of `tvs_run.py`, `tvs_run2.py` and `tvs_baselines.py` that match no committed version. Its line
 for `tvs_kan.py` was correct. It is replaced by the current one.
+
+## After the external audit (2026-12-21)
+
+- `ext_refine.py`: the BIMT-KAN switch from the tanh grid to the data-range grid is decided on the VALIDATION error at
+  5 intervals (kept if it changes by at most 1 %); before, the test error was used. On the 190 selected BIMT runs the
+  test rule kept the switch in none and the validation rule keeps it in 3 (F_I.18.4 seeds 1 and 9, F_II.35.18 seed 0).
+  Those 3 runs, and the 10 pykan + Occam runs on F_I.16.6 at the λ that the final tie rule selects (×0.3; they had been
+  refined at ×3), were refined again with the current file in a 2-core container:
+  `results/feynman_grid_ext/rerefine_2026-12-21/`. Their rows in `refine_at_selected_lambda.csv` were replaced.
+- `analyze_tables.py`: the 2×2 McNemar header says 10 seeds (it said 5 while using 10); adds a formula-level sign test;
+  adds `--with-I.18.4` beside `--with-I.40.1`. `results/feynman_tables/` holds its outputs, sensitivity runs included;
+  `MISS` is now 0.
+- Tables 4 and 6 now use models and runs of the single machine type. Table 4: `sym_check.py` (unchanged since the first
+  check) on edge data recomputed from the rerun's saved models on all 2000 training points (`sym_edges_full.py`); the
+  check itself ran in a 2-core cloud container; `results/symbolic_rerun/`. Table 6: the two voting-off variants (`abl_shard.py`, 380 runs on a second t2d-standard-8
+  VM with the rerun's package versions) in `results/feynman_ablation/`, the other four rows from the rerun at λ ×1;
+  `ablation_table.py` writes the table.

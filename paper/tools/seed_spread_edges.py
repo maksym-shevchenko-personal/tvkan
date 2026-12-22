@@ -21,7 +21,7 @@ for ax, m in zip(axs, ms):
         for x, y, o in zip(i + (np.arange(10) - 4.5) * 0.06, e, ok):
             ax.scatter(x, y, s=8, facecolor=col[m] if o else "white", edgecolor=col[m], lw=0.6, zorder=2)
     ax.set_title(f"{m}: edge-count range across seeds, median {st.median(rngs):g}", color=col[m] if m == "TV-KAN" else "black")
-    ax.set_ylim(0, 60); ax.set_yticks([0, 30, 60]); ax.set_ylabel("edges"); ax.margins(x=0.02)
+    ax.set_ylim(0, 60); ax.set_yticks([0, 20, 40, 60]); ax.yaxis.grid(True, color="#E6E6E6", lw=0.5, zorder=0); ax.set_axisbelow(True); ax.set_ylabel("edges"); ax.margins(x=0.02)
 axs[-1].set_xticks(range(len(fs))); axs[-1].set_xticklabels(fs, rotation=40, ha="right")
 axs[0].legend(handles=[Line2D([], [], marker="o", ls="", mfc="#6B6B6B", mec="#6B6B6B", ms=4, label="solved"),
                        Line2D([], [], marker="o", ls="", mfc="white", mec="#6B6B6B", ms=4, label="not solved")],

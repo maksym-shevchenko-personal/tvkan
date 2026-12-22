@@ -1,0 +1,40 @@
+I.6.2      tvs  no     rel.RMSE composed 3.9e-02 -> refit 2.3e-02  5 edges gauss/1/x^2/gauss/arctanh/gauss
+               0.4206*atanh(-2.762 + 2.498*exp(-(0.2559 + 0.6754*exp(-1.893376*a**2) - 3.435/(-2.002*b - 1.176)**2)**2) + 1.197*exp(-2.572816*a**2)) + 0.3142
+I.12.11    tvs  approx rel.RMSE composed 2.3e-02 -> refit 4.1e-03  7 edges tanh/sin/sin/sin/sin/x^2/arcsin
+               0.9603 - 2.183*asin(0.1704*(-1.291*sin(0.3658*a - 0.07936) - 1.428*sin(0.9994*b - 3.14) - 0.09839)**2 + 4.537*sin(-0.3942*sin(0.9997*b - 3.14) + 0.4622*tanh(0.2826*a + 0.05048) + 1.549) - 4.555)
+I.13.12    tvs  approx rel.RMSE composed 8.1e-02 -> refit 3.4e-03  8 edges arctan/sin/arctanh/arctanh/sin/gauss/arctan/1/sqrt
+               1.169*sin(1.81*atan(4.449*b - 0.5767) - 1.312*atanh(-0.003672*sin(2.983*b - 3.993) + 161.9*atan(6.698*a - 42.42) + 250.3) + 2.004) - 2.293 + 3.462*exp(-(0.5434*atanh(-0.003647*sin(2.983*b - 3.993) + 160.8*atan(6.698*a - 42.42) + 248.5) + 0.4635 - 0.6233/sqrt(4.585*b - 0.9848))**2)
+I.15.3x    tvs  no     rel.RMSE composed 1.1e-01 -> refit 9.9e-02  3 edges arctanh/x^2/exp
+               1026.0*exp(0.007281*(-11.21*b - 0.009091)**2 - 1.992*atanh(0.001788*a + 0.9982)) - 0.0006476
+I.16.6     tvs  EXACT  rel.RMSE composed 1.2e-04 -> refit 4.5e-07  3 edges arctanh/arctanh/tanh
+               1.0*tanh(1.0*atanh(1.0*a) + 1.0*atanh(1.0*b))
+I.18.4     tvs  approx rel.RMSE composed 3.0e-02 -> refit 8.0e-04  3 edges 1/x/log/exp
+               -0.5067*(1.929 - 1.929*b)**1.0*exp(2.001/(-2.238*a - 0.7465)) + 1.0
+I.26.2     tvs  no     rel.RMSE composed 7.5e-02 -> refit 2.2e-02  7 edges arctanh/gauss/arctanh/gauss/sin/sin/arctanh
+               1.09*atanh(-2.589*sin(-13.47*atanh(0.01644*a + 0.4522) + 6.801 + 5.291*exp(-(0.3805 - 0.2423*b)**2)) + 2.629*sin(4.749*atanh(0.0221*a - 0.1579) - 5.031 + 5.053*exp(-(0.3958 - 0.252*b)**2)) + 0.2213) - 0.2268
+I.27.6     tvs  EXACT  rel.RMSE composed 4.2e-05 -> refit 3.9e-05  3 edges log/log/tanh
+               0.5 - 0.5*tanh(0.5*log(3.596*a) + 0.5002*log(3.587*b + 0.001132) - 1.279)
+I.30.3     tvs  no     rel.RMSE composed 1.1e+00 -> refit 3.8e-01  11 edges arctan/tanh/gauss/1/x/arctanh/arctanh/tanh/x^3/tanh/x^2/gauss
+               0.06111*(-20.4*(-24.62 + 0.861*exp(-(0.4605 - 0.5028*a)**2) - 49.92/(-0.01445*b - 2.03))**3 + 4.039*tanh(1.247*tanh(2.308*b - 9.226) + 16.22*atan(2.888*a - 3.075) + 4.705) - 12.01*tanh(4.063*atanh(0.01335*a - 0.9645) + 0.8586*atanh(0.3212*b - 1.343) + 7.033) - 6.948)**2 + 0.1355 - 2.5*exp(-(-22.41*a
+I.30.5     tvs  approx rel.RMSE composed 3.3e-02 -> refit 6.7e-03  5 edges sqrt/arctanh/1/x^2/arctanh/log
+               -1.263*atanh(1.455*log(6.228*b - 3.553) - 6.165 + 2.932/(0.1702*sqrt(5.958 - 1.904*a) - 0.3117*atanh(0.5732*b - 1.184) - 1.428)**2) - 0.07267
+I.37.4     tvs  approx rel.RMSE composed 1.4e-02 -> refit 8.4e-03  5 edges sqrt/sin/gauss/arctan/sin
+               23.77*atan(0.06101*sin(2.14*b - 2.012) + 2.049 - 3.483*exp(-(0.07767*sqrt(4.297*a - 0.09021) - 0.1908*sin(1.043*b - 7.989) + 0.01594)**2)) + 23.32
+I.40.1     tvs  approx rel.RMSE composed 2.7e-02 -> refit 2.5e-04  3 edges log/sin/exp
+               1.193934*a**1.0*exp(-10.54*sin(0.09491*b + 0.01682))
+I.44.4     tvs  approx rel.RMSE composed 1.2e-01 -> refit 7.5e-03  7 edges gauss/sin/gauss/gauss/sin/sin/tanh
+               1.89*tanh(3.427*sin(5.624 + 1.907*exp(-(-0.5108*b - 0.1958)**2) - 3.777*exp(-(1.253 - 0.2549*a)**2)) - 2.733*sin(-1.596*sin(0.714*b + 2.909) + 1.355 + 2.26*exp(-(0.9422 - 0.3434*a)**2)) + 1.596) - 0.5542
+I.50.26    tvs  no     rel.RMSE composed 1.1e-01 -> refit 1.1e-01  7 edges x^2/gauss/gauss/arctan/log/sin/arctan
+               1.44 - 1.814*atan(-0.7951*log(0.0521*(9.744 - 3.114*a)**2 - 0.08153 + 1.623*exp(-(1.635 - 1.045*b)**2)) + 0.2754*sin(1.49*atan(1.234*b - 0.008433) - 9.924 + 9.1*exp(-(0.669 - 0.3771*a)**2)) + 1.428)
+II.2.42    tvs  approx rel.RMSE composed 1.2e-01 -> refit 2.1e-03  7 edges sin/gauss/arctan/arctan/arctanh/x^2/arctanh
+               3.671*atanh(1.876*(-1.166*atan(0.2166*a - 0.1223) - 14.58*atan(0.04671*b + 1.155) + 12.41)**2 + 8.699*atanh(0.1186*sin(0.475*a + 1.465) - 1.159 + 1.255*exp(-(-0.1181*b - 0.07992)**2)) - 1.779) - 0.1765
+II.11.27   tvs  no     rel.RMSE composed 8.9e-02 -> refit 1.8e-02  3 edges log/log/1/x^2
+               -0.1404 + 0.2936/(-0.2998*log(10.15*a + 0.123) - 0.2994*log(0.5559*b + 0.0121) + 0.9535)**2
+II.35.18   tvs  approx rel.RMSE composed 2.7e-02 -> refit 5.0e-03  3 edges log/gauss/exp
+               0.01989*(1.426*a + 0.00095)**1.003*exp(2.874*exp(-(-0.3859*b - 0.02145)**2)) + 0.000596
+II.38.3    tvs  EXACT  rel.RMSE composed 3.1e-02 -> refit 1.0e-08  3 edges log/log/exp
+               1.00006448445172*a**1.0/b**1.0
+III.10.19  tvs  approx rel.RMSE composed 9.4e-03 -> refit 9.4e-03  3 edges gauss/gauss/sin
+               11.51*sin(-3.548 + 2.938*exp(-0.03381921*b**2) + 2.603*exp(-0.03822025*a**2)) - 9.499
+
+tvs: exact 3, approximate 10, not recovered 6 of 19

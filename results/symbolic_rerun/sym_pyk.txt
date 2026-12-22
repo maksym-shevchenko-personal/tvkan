@@ -1,0 +1,40 @@
+I.6.2      pyk  no     rel.RMSE composed 1.2e-01 -> refit 2.0e-02  8 edges gauss/exp/sin/gauss/sqrt/1/x/arctan/gauss
+               0.02155 - 0.9853*atan(0.9289*sqrt(-0.0001809 + 0.008603*exp(-(-1.926*a - 0.0008481)**2) + 18.72*exp(-9.877*b)) + 0.05671 - 0.02014*exp(-(2.556 - 1.967*b)**2) + 2.231/(-9115.0*sin(0.02681*a + 4.712) - 9122.0 + 12.32*exp(-(-0.5519*b - 0.5583)**2)))
+I.12.11    pyk  approx rel.RMSE composed 1.4e-01 -> refit 5.3e-03  8 edges arctanh/gauss/arctanh/gauss/gauss/gauss/arctanh/gauss
+               0.9242 - 5.472*atanh(7.736 - 7.554*exp(-(2.257*atanh(0.0423*a + 0.2381) + 0.9518 - 1.142*exp(-(0.3091 - 0.1968*b)**2))**2) + 7.861*exp(-(-4.196*atanh(0.02321*a + 0.1064) + 1.845 - 1.051*exp(-(0.32 - 0.2037*b)**2))**2) - 13.82*exp(-(0.7325 - 0.09602*a)**2))
+I.13.12    pyk  approx rel.RMSE composed 3.9e-02 -> refit 3.5e-03  6 edges sin/sin/1/sqrt/1/sqrt/arcsin/arcsin
+               -0.8306*sin(0.9832*asin(0.8996*a - 0.00324) + 0.5627 + 2.213/sqrt(6.372*b - 1.595)) - 0.7765*sin(1.016*asin(0.9028*a - 0.003387) + 5.752 - 2.036/sqrt(5.219*b - 1.348)) + 0.05428
+I.15.3x    pyk  no     rel.RMSE composed 1.1e-01 -> refit 9.9e-02  3 edges log/x^2/tanh
+               1299000.0*tanh(0.003709*(-11.14*b - 0.02649)**2 + 0.5069*log(1.357 - 1.353*a) - 7.576) + 1299000.0
+I.16.6     pyk  EXACT  rel.RMSE composed 1.6e-04 -> refit 2.1e-08  3 edges arctanh/arctanh/tanh
+               1.0*tanh(1.0*atanh(1.0*a) + 1.0*atanh(1.0*b))
+I.18.4     pyk  approx rel.RMSE composed 4.6e-02 -> refit 1.8e-03  5 edges 1/sqrt/log/tanh/arcsin/gauss
+               8.157*asin(13140.0*tanh(-0.4989*log(1.904 - 1.904*b) + 6.315 + 0.9124/sqrt(3.494*a - 0.02245)) - 13140.0) + 0.7002
+I.26.2     pyk  no     rel.RMSE composed 7.4e-01 -> refit 4.5e-02  12 edges sqrt/gauss/arctanh/sin/x^2/x^2/arctanh/gauss/sin/tanh/gauss/sin
+               -0.1935*sin(4.527*sin(0.005804*b + 5.766) - 9.439*atanh(0.001293*a - 0.2051) + 4.166) - 1.211*sin(118.4*atanh(-1.686*sin(0.005804*b + 5.766) + 3.515*atanh(0.001293*a - 0.2051) + 0.09821) - 25.7 + 0.3526*exp(-(2.509 - 0.5388*b)**2)) - 1.423 + 2.487*exp(-(3.401*(0.05979*sqrt(1.438 - 1.287*a) - 1.613 +
+I.27.6     pyk  approx rel.RMSE composed 3.4e-02 -> refit 1.9e-03  5 edges x^2/arctanh/sqrt/tanh/1/x
+               0.4987 - 0.5005*tanh(44.8*sqrt(0.07568*atanh(0.008567*b - 1.0) + 3.123) - 75.6 + 0.1464/(-0.09155*a - 0.06973))
+I.30.3     pyk  no     rel.RMSE composed 7.2e-01 -> refit 1.3e-01  30 edges arcsin/gauss/gauss/arctanh/sin/sin/sin/sqrt/sin/sin/gauss/gauss/sin/tanh/gauss/sin/sin/gauss/x^2/sin/gauss/sin/gauss/x^2/sin/sin/gauss/tanh/arctan/sin
+               2.435*(0.329*sin(1.912*b - 9.293) - 0.2189*sin(-1.112 + 3.321*exp(-(2.19 - 0.8992*a)**2) + 5.202*exp(-(0.9133 - 0.4965*b)**2)) + 0.4066*sin(-2.138*atanh(0.4551*b - 1.46) + 1.547 + 1.976*exp(-(0.6447 - 0.9576*a)**2)) + 0.1885*tanh(-5.858*sqrt(3.833 - 0.7374*b) + 1.418*sin(1.43*a + 2.897) + 7.918) - 1
+I.30.5     pyk  approx rel.RMSE composed 2.2e-01 -> refit 7.7e-03  8 edges 1/sqrt/arctanh/log/tanh/sin/arctan/arctanh/arctanh
+               1.203 - 1.492*atanh(1861.0*sin(0.02005*atanh(0.8625*b - 1.349) + 4.7 + 0.02089/sqrt(2.194 - 1.71*a)) + 1.313*atan(4.055*log(2.281 - 1.965*a) + 12.07*tanh(5.15*b - 6.062) + 17.38) - 0.5478*atanh(0.07564*a + 0.9144) + 1860.0)
+I.37.4     pyk  approx rel.RMSE composed 2.5e-02 -> refit 8.3e-03  5 edges arctanh/gauss/sin/arctanh/gauss
+               1.931*atanh(0.2515*sin(1.301*atanh(0.6617*a - 0.9683) + 1.777 - 2.948*exp(-(1.957 - 0.6228*b)**2)) + 0.7186 - 0.5857*exp(-(3.055 - 0.9726*b)**2)) + 0.2279
+I.40.1     pyk  approx rel.RMSE composed 1.6e-02 -> refit 7.2e-03  5 edges arctanh/arctanh/gauss/gauss/arctanh
+               0.007872 + 3.188*exp(-(-0.751*atanh(1.595*a - 0.9605) + 7.106 - 6.333*exp(-(0.1239*atanh(1.159*a - 0.3634) + 0.2257*atanh(0.3093*b - 0.617) + 0.4131)**2))**2)
+I.44.4     pyk  no     rel.RMSE composed 8.3e-02 -> refit 1.2e-02  8 edges arcsin/tanh/1/x^2/arctan/sin/x^3/arctanh/sin
+               5.274*(-0.4058*sin(0.442*b + 2.945) - 0.9209*atan(0.001784*tanh(5.215*b - 10.1) + 0.875*asin(1.399*a - 0.5622) + 1.285) + 0.4339)**3 + 1.017*sin(0.2629*atanh(0.8046*b - 1.333) + 9.043 - 125.2/(0.001396*tanh(5.215*b - 10.1) + 0.6848*asin(1.399*a - 0.5622) + 5.876)**2) + 1.019
+I.50.26    pyk  no     rel.RMSE composed 2.5e-01 -> refit 2.5e-01  1 edges sin
+               1.185 - 1.809*sin(0.5895*a - 6.565)
+II.2.42    pyk  no     rel.RMSE composed 1.4e-01 -> refit 1.2e-02  13 edges arctanh/arcsin/arcsin/arctan/exp/sin/tanh/gauss/x^2/sin/sin/gauss/sqrt
+               5.102*sqrt(3.577*(-0.271*asin(1.04*b - 0.7482) - 0.8879*atanh(0.04716*a + 0.7659) + 0.9464)**2 + 0.01287*sin(0.06114*exp(2.003*a) + 0.8392*sin(2.213*b + 1.066) - 6.053) - 1906.0*sin(0.009557*asin(0.6458*a - 0.5216) + 0.0005209*atan(14.14*b - 0.9741) + 4.699) - 1905.0 - 0.2171*exp(-(-0.03329*tanh(8.8
+II.11.27   pyk  no     rel.RMSE composed 1.1e-01 -> refit 1.8e-02  3 edges log/log/1/x^2
+               -0.1404 + 2.96/(0.952*log(3.963*a + 0.04802) + 0.9506*log(1.374*b + 0.02991) - 2.993)**2
+II.35.18   pyk  no     rel.RMSE composed 1.0e-01 -> refit 2.1e-02  5 edges 1/x/gauss/log/exp/tanh
+               175200000.0*exp(0.808*tanh(58.43*a - 0.7818))/(5.075 - 0.9291*exp(-(-0.4017*b - 0.01493)**2) - 0.5583/(-0.9581*a - 0.3827))**13.49 - 0.009803
+II.38.3    pyk  approx rel.RMSE composed 4.0e-02 -> refit 7.3e-03  6 edges arctan/1/x/gauss/x^3/sin/1/sqrt
+               -9.17*(0.001553*sin(3.494*b - 0.8289) - 2.654 + 147400000.0*exp(-(0.2528*atan(4.903*a + 1.22) - 4.673 + 0.2188/(-6.333*b - 2.055))**2) + 3.659/sqrt(6.234*a + 2.713))**3 - 0.01327
+III.10.19  pyk  approx rel.RMSE composed 4.1e-04 -> refit 3.9e-04  3 edges sqrt/gauss/x^2
+               5.042*sqrt(0.039581381115*b**2 + 10.86 - 10.82*exp(-0.0036614601*a**2)) - 0.007407
+
+pyk: exact 1, approximate 9, not recovered 9 of 19

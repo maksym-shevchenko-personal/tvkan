@@ -11,7 +11,7 @@ pykan                  formulas 19/19  runs 152/190  fewest(of tvs/tvsno/pyk/pyk
 pykan + Occam          formulas 18/19  runs 148/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 18  <=Liu 18  med edges 4  med abs RMSE 1.4e-03  exact 70/80  agree 8/19  common graph 134/190  edge range med/max 3/9  solved/seed (13, 16)  edges/seed (4.7, 5.2)  crashed 0  sec/run 405
 BIMT-KAN               formulas 19/19  runs 183/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 1.1e-03  exact 5/80  agree 17/19  common graph 28/190  edge range med/max 16/31  solved/seed (17, 19)  edges/seed (15.8, 19.5)  crashed 0  sec/run 324
 
-McNemar, 2x2 at 5 seeds (a only : b only, p):
+McNemar, 2x2 at 10 seeds (a only : b only, p):
   TV-KAN vs TV-KAN without Occam: (1, 5, 0.21875)
   TV-KAN vs pykan + Occam: (28, 5, 6.618769839406013e-05)
   TV-KAN without Occam vs pykan: (28, 5, 6.618769839406013e-05)
@@ -21,4 +21,10 @@ McNemar, 2x2 at 5 seeds (a only : b only, p):
 McNemar, main at 10 seeds:
   TV-KAN vs pykan: (27, 8, 0.001878225477412343)
   TV-KAN vs BIMT-KAN: (1, 13, 0.0018310546875)
+Sign test over formulas, solved seeds per formula (a more : b more : ties, exact two-sided p):
+  TV-KAN vs pykan: (10, 1, 8, 0.0117)
+  TV-KAN without Occam vs pykan: (12, 1, 6, 0.0034)
+  TV-KAN vs pykan + Occam: (9, 1, 9, 0.0215)
+  TV-KAN vs BIMT-KAN: (1, 6, 12, 0.125)
+  TV-KAN vs TV-KAN without Occam: (0, 2, 17, 0.5)
 MISS 0 []

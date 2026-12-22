@@ -1,0 +1,17 @@
+190 paired runs (19 formulas x 10 seeds), sparsity weight x1, 5 grid intervals
+  Voting + Occam (TV-KAN)    solved 169  crashed 0  median abs RMSE 1.4e-03  mean edges 5.6  training 488 s
+  Voting, no Occam           solved 176  crashed 0  median abs RMSE 1.1e-03  mean edges 7.1  training 292 s
+  No voting, Occam           solved 156  crashed 0  median abs RMSE 1.8e-03  mean edges 5.2  training 607 s
+  No voting, no Occam        solved 167  crashed 0  median abs RMSE 4.7e-04  mean edges 19.0  training 238 s
+  pykan                      solved 150  crashed 1  median abs RMSE 2.0e-03  mean edges 9.3  training 310 s
+  pykan + our Occam step     solved 147  crashed 1  median abs RMSE 2.1e-03  mean edges 5.4  training 416 s
+McNemar (a only : b only, exact two-sided p):
+  tvsno vs v0: 14 : 5  p = 0.0636
+  tvs vs v0occ: 19 : 6  p = 0.0146
+  v0occ vs v0: 0 : 11  p = 0.000977
+  tvs vs tvsno: 0 : 7  p = 0.0156
+  v0 vs pyk: 27 : 10  p = 0.00763
+  v0occ vs pykocc: 25 : 16  p = 0.211
+  tvs vs pykocc: 25 : 3  p = 2.74e-05
+  tvsno vs pyk: 29 : 3  p = 2.56e-06
+edges, voting vs no voting (no Occam): smaller in 176, larger in 13 of 190 pairs

@@ -8,8 +8,9 @@ the grid level can be chosen on validation data.
     least squares to the old edge functions on 256 points spanning the layer's input range (as TVSKAN.to_range does),
     masks and votes unchanged; then 100 L-BFGS steps on all spline parameters and the output bias (as the pipeline's
     refit). BIMT models are first switched from the tanh grid to the data-range grid with to_range, so both methods
-    are refined in the same mode; the switch is kept only if the 5-interval test error changes by <= 1 %, otherwise
-    BIMT is refined in tanh mode and flagged.
+    are refined in the same mode; the switch is kept only if the 5-interval VALIDATION error changes by <= 1 %,
+    otherwise BIMT is refined in tanh mode and flagged. (Before this change the check used the test error; see
+    HARNESS.md.)
   pykan: a forward pass on the training inputs (refine() builds the new grid from the last cached inputs), then
     m.refine(G) and m.fit(LBFGS, 100 steps, update_grid=False), as in Liu et al.
   A level that raises an exception is recorded as failed, and so are the levels after it.
@@ -82,9 +83,9 @@ def main():
     else:
         m = ck["model"]
         if kind == "bimt" and any(getattr(l, "squash", "") == "tanh" for l in m.layers):
-            before = relerr(m, xte, yte)
+            before = relerr(m, xva, yva)                      # decided on validation, never on test
             m2 = copy.deepcopy(m); m2.to_range(xtr)
-            after = relerr(m2, xte, yte)
+            after = relerr(m2, xva, yva)
             ok = math.isfinite(after) and abs(after - before) <= 0.01 * before
             res["bimt to_range"] = {"before": round(before, 6), "after": round(after, 6), "kept": ok}
             if ok:

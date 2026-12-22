@@ -2,23 +2,29 @@
 === main: 10 seeds ===
 TV-KAN                 formulas 19/19  runs 186/190  fewest(of tvs/pyk/bimt) 19  <=Liu 18  med edges 6  med abs RMSE 2.1e-04  exact 70/80  agree 15/19  common graph 158/190  edge range med/max 1/7  solved/seed (17, 19)  edges/seed (5.3, 5.9)  crashed 0  sec/run 483
 pykan                  formulas 19/19  runs 163/190  fewest(of tvs/pyk/bimt) 9  <=Liu 13  med edges 7.5  med abs RMSE 2.2e-04  exact 18/80  agree 5/19  common graph 76/190  edge range med/max 7/15  solved/seed (14, 18)  edges/seed (7.7, 10.6)  crashed 0  sec/run 307
-BIMT-KAN               formulas 19/19  runs 189/190  fewest(of tvs/pyk/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 7.6e-05  exact 5/80  agree 18/19  common graph 28/190  edge range med/max 16/31  solved/seed (18, 19)  edges/seed (17.6, 20.4)  crashed 0  sec/run 324
+BIMT-KAN               formulas 19/19  runs 188/190  fewest(of tvs/pyk/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 8.5e-05  exact 5/80  agree 17/19  common graph 28/190  edge range med/max 16/31  solved/seed (18, 19)  edges/seed (17.6, 20.4)  crashed 0  sec/run 324
 
 === 2x2: 10 seeds ===
 TV-KAN                 formulas 19/19  runs 186/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 12  <=Liu 18  med edges 6  med abs RMSE 2.1e-04  exact 70/80  agree 15/19  common graph 158/190  edge range med/max 1/7  solved/seed (17, 19)  edges/seed (5.3, 5.9)  crashed 0  sec/run 483
 TV-KAN without Occam   formulas 19/19  runs 184/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 10  <=Liu 17  med edges 7  med abs RMSE 2.1e-04  exact 36/80  agree 14/19  common graph 97/190  edge range med/max 4/8  solved/seed (17, 19)  edges/seed (6.4, 7.6)  crashed 0  sec/run 292
 pykan                  formulas 19/19  runs 163/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 6  <=Liu 13  med edges 7.5  med abs RMSE 2.2e-04  exact 18/80  agree 5/19  common graph 76/190  edge range med/max 7/15  solved/seed (14, 18)  edges/seed (7.7, 10.6)  crashed 0  sec/run 307
-pykan + Occam          formulas 19/19  runs 158/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 18  <=Liu 19  med edges 4  med abs RMSE 4.3e-04  exact 69/80  agree 6/19  common graph 134/190  edge range med/max 3/9  solved/seed (13, 17)  edges/seed (4.8, 6.1)  crashed 0  sec/run 405
-BIMT-KAN               formulas 19/19  runs 189/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 7.6e-05  exact 5/80  agree 18/19  common graph 28/190  edge range med/max 16/31  solved/seed (18, 19)  edges/seed (17.6, 20.4)  crashed 0  sec/run 324
+pykan + Occam          formulas 19/19  runs 159/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 18  <=Liu 19  med edges 4  med abs RMSE 4.3e-04  exact 70/80  agree 7/19  common graph 134/190  edge range med/max 3/9  solved/seed (13, 17)  edges/seed (4.8, 5.9)  crashed 0  sec/run 405
+BIMT-KAN               formulas 19/19  runs 188/190  fewest(of tvs/tvsno/pyk/pykocc/bimt) 2  <=Liu 3  med edges 19.5  med abs RMSE 8.5e-05  exact 5/80  agree 17/19  common graph 28/190  edge range med/max 16/31  solved/seed (18, 19)  edges/seed (17.6, 20.4)  crashed 0  sec/run 324
 
-McNemar, 2x2 at 5 seeds (a only : b only, p):
+McNemar, 2x2 at 10 seeds (a only : b only, p):
   TV-KAN vs TV-KAN without Occam: (3, 1, 0.625)
-  TV-KAN vs pykan + Occam: (31, 3, 7.660128176212311e-07)
+  TV-KAN vs pykan + Occam: (30, 3, 1.4011748135089874e-06)
   TV-KAN without Occam vs pykan: (25, 4, 0.00010371580719947815)
-  pykan + Occam vs pykan: (12, 17, 0.45825831964612007)
+  pykan + Occam vs pykan: (12, 16, 0.5715881884098053)
   TV-KAN vs pykan: (25, 2, 5.647540092468262e-06)
-  TV-KAN without Occam vs pykan + Occam: (30, 4, 6.16488978266716e-06)
+  TV-KAN without Occam vs pykan + Occam: (29, 4, 1.0928604751825333e-05)
 McNemar, main at 10 seeds:
   TV-KAN vs pykan: (25, 2, 5.647540092468262e-06)
-  TV-KAN vs BIMT-KAN: (1, 4, 0.375)
-MISS 10 [('pykocc', 'F_I.16.6')]
+  TV-KAN vs BIMT-KAN: (2, 4, 0.6875)
+Sign test over formulas, solved seeds per formula (a more : b more : ties, exact two-sided p):
+  TV-KAN vs pykan: (14, 2, 3, 0.0042)
+  TV-KAN without Occam vs pykan: (13, 1, 5, 0.0018)
+  TV-KAN vs pykan + Occam: (11, 1, 7, 0.0063)
+  TV-KAN vs BIMT-KAN: (1, 3, 15, 0.625)
+  TV-KAN vs TV-KAN without Occam: (2, 1, 16, 1.0)
+MISS 0 []
