@@ -20,7 +20,9 @@ All numbers in the paper come from that rerun.
 | `code/` | frozen method (`tvs_kan.py`), training harness (`tvs_run.py`, `tvs_run2.py`), baselines pykan and BIMT-KAN (`tvs_baselines.py`), the 19 held-out Feynman formulas (`feyn_tasks.py`), the resumable job runner (`run_shard.py`), grid extension (`ext_refine.py`, `ext_shard.py`), the 8–10-input tasks and their structure metrics (`new_tasks.py`, `struct_metrics.py`), the voting-knob screening (`screen.py`), the table scripts (`analyze.py`, `analyze_tables.py`) |
 | `results/feynman_rerun/runs/` | the 2850 Feynman runs of the rerun: one `.txt` per run (result line `F_… <label> <seed> {dict}`), and in `json/`, `models/`, `edges/` the per-run JSON, trained model and edge dump; machine and package versions beside it |
 | `results/feynman_grid_ext/` | every saved model refined by grid extension (5 → 10 → 20 → 50 intervals): per-run errors (`refine_at_selected_lambda.csv`) and Table 3 (`table3_validation_grid.csv`) |
-| `results/feynman_tables/` | Tables 1, 2 and 5 at grid 5 and after grid extension, as printed and as JSON, written by `code/analyze_tables.py` |
+| `results/feynman_tables/` | Tables 1, 2 and 5 at grid 5 and after grid extension, as printed and as JSON, written by `code/analyze_tables.py` (including the `--with-I.40.1` and `--with-I.18.4` sensitivity checks) |
+| `results/feynman_ablation/` | Table 6: the two voting-off variants on Feynman (19 formulas × 10 seeds, λ ×1, grid 5) on a second `t2d-standard-8` VM, and `table6_10seeds.txt` |
+| `results/symbolic_rerun/` | Table 4: symbolic recovery check on the rerun's saved models (seed 0, λ ×1, grid 5) |
 | `results/x_tasks_base_selected_lambda.csv` | the 8–10-input structure tests (Appendix E): every method at its selected sparsity weight, with the structure metrics |
 | `results/exploratory_voting_screen/` | exploratory 3-seed screening of the voting schedule on the 8–10-input tasks (not v3) |
 | `results/feynman/` | the earlier mixed-machine runs of tag `v3-mixed` (superseded) |
@@ -47,6 +49,7 @@ mkdir -p /tmp/tables && cd /tmp/tables
 python <repo>/code/analyze_tables.py <repo>/results/feynman_rerun/runs g5              # Tables 1, 2, 5 at grid 5
 python <repo>/code/analyze_tables.py <repo>/results/feynman_rerun/runs ext             # after grid extension (as in the paper)
 python <repo>/code/analyze_tables.py <repo>/results/feynman_rerun/runs ext --with-I.40.1   # sensitivity check of Section 6
+python <repo>/code/analyze_tables.py <repo>/results/feynman_rerun/runs ext --with-I.18.4   # sensitivity check of Section 6
 ```
 `analyze_tables.py` writes `summary_<mode>.json` into the current folder. Grid extension of the saved models:
 `ext_shard.py` / `ext_refine.py` (see their docstrings and `runners/gcp/run_ext.sh`).
@@ -67,15 +70,17 @@ on validation. A run solves a formula when its absolute test RMSE is below 1e-2.
 | | TV-KAN | TV-KAN without Occam | pykan | pykan + Occam | BIMT-KAN |
 |---|---|---|---|---|---|
 | Formulas solved | 19/19 | 19/19 | 19/19 | 19/19 | 19/19 |
-| Runs solved | 186/190 | 184/190 | 163/190 | 158/190 | 189/190 |
+| Runs solved | 186/190 | 184/190 | 163/190 | 159/190 | 188/190 |
 | Median edges | 6 | 7 | 7.5 | 4 | 19.5 |
-| Exact single-node structure (8 separable formulas) | 70/80 | 36/80 | 18/80 | 69/80 | 5/80 |
-| Formulas where all seeds agree on solved | 15/19 | 14/19 | 5/19 | 6/19 | 18/19 |
+| Exact single-node structure (8 separable formulas) | 70/80 | 36/80 | 18/80 | 70/80 | 5/80 |
+| Formulas where all seeds agree on solved | 15/19 | 14/19 | 5/19 | 7/19 | 17/19 |
 | Runs sharing the formula's most common graph | 158/190 | 97/190 | 76/190 | 134/190 | 28/190 |
 | Edge-count range across seeds, median / max | 1 / 7 | 4 / 8 | 7 / 15 | 3 / 9 | 16 / 31 |
 
-Exact McNemar on solved runs: TV-KAN vs pykan 25:2 (p = 5.6×10⁻⁶); TV-KAN vs pykan + Occam 31:3 (p = 7.7×10⁻⁷);
-TV-KAN vs BIMT 1:4 (p = 0.38).
+Exact McNemar on solved runs: TV-KAN vs pykan 25:2 (p = 5.6×10⁻⁶); TV-KAN vs pykan + Occam 30:3 (p = 1.4×10⁻⁶);
+TV-KAN vs BIMT 2:4 (p = 0.69).
+Formula-level sign test on solved seeds per formula: TV-KAN vs pykan 14:2 (3 ties, p = 0.0042);
+TV-KAN vs pykan + Occam 11:1 (7 ties, p = 0.0063); TV-KAN vs BIMT 1:3 (15 ties, p = 0.63).
 
 Training time per run (one machine type, all three sparsity weights): TV-KAN 513 s, without Occam 275 s,
 pykan 321 s, pykan + Occam 391 s, BIMT 346 s.
